@@ -23,3 +23,15 @@ GUIManager изолирует модули графического интерф
 Такой подход позволяет избежать перекрестного взаимодействия моделей различных подсистем, выстраивая четкую иерархию взаимодействий.
 
 ![](https://github.com/wulf97/CVVEditor-doc/blob/master/img/CVVEditor_signals.png)
+
+***
+## Список сигналов для VideoLoader
+### Сигналы для отправки (VideoLoader получает сигнал)
+    void uploadVideo(QString*)   Загрузить видео
+    void playVideo()             Начать отправку кадров
+    void stopVideo()             Останавить отправку кадров и сбрасить счетчик кадров
+    void pauseVideo()            Приостанавливить отправку кадров
+### Сигналы для получения (VideoLoader отправляет сигнал)
+    void videoLen(int)           Получить длину видео в кадрах
+    void updateFrame(QImage*);   Получить кадр
+    void stoped();               Получить сигнал об остановке видео
